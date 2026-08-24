@@ -599,7 +599,7 @@
     renderAgenda();
     renderGrid();
     if(selectedDay) showDayPanel(selectedDay);
-    subLabel.textContent = CLIENT_ID
+    subLabel.textContent = WORKER_URL
       ? `${items.filter(i=>i.source==='google').length} synced · ${items.filter(i=>i.source==='manual').length} manual`
       : '— manual entries only, connect Google Calendar to sync —';
   }
@@ -669,25 +669,6 @@
   document.getElementById('setupToggle').addEventListener('click', () => {
     setupGuide.classList.toggle('open');
   });
-  document.getElementById('saveClientId').addEventListener('click', () => {
-    const val = document.getElementById('clientIdInput').value.trim();
-    if(val){
-      CLIENT_ID = val;
-      try{ localStorage.setItem('agenda_client_id', val); }catch(e){}
-      initGoogle();
-      statusText.textContent = 'Client ID saved — click Connect';
-    }
-  });
-
-  // Restore remembered Client ID on load
-  try{
-    const savedId = localStorage.getItem('agenda_client_id');
-    if(savedId){
-      CLIENT_ID = savedId;
-      document.getElementById('clientIdInput').value = savedId;
-    }
-  }catch(e){}
-
   // ---------- Backend sync (Cloudflare Worker) ----------
   let WORKER_URL = '';
   let SHARED_KEY = '';
